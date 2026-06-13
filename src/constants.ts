@@ -1,0 +1,1 @@
+const url: string = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@cluster0.zboym.mongodb.net/gachagames?retryWrites=true&w=majority`

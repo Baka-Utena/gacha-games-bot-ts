@@ -1,0 +1,8 @@
+.idea
+.env
+src/.env
+/.git
+/db
+/dist
+/node_modules
+trash
