@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import { Context } from "telegraf";
+import { Context, Input } from "telegraf";
 import { bot } from "../bot.js";
 import { Handler } from "../handler.js";
 import { MyContext } from "../myContext.interface";
@@ -21,7 +21,8 @@ function getRandomNumber(count: number): number {
 	return Math.floor(rand);
 }
 
-const imagesSource = 'https://gachabot.utena.su/images/';
+//const imagesSource = 'https://gachabot.utena.su/images/';
+const localImagesSource: string = './data/images/';
 let user: number = 0;
 
 export class Gacha extends Handler {
@@ -72,7 +73,8 @@ export class Gacha extends Handler {
 								}).then(
 								async (): Promise<void> => {
 									let photoNumber: number = getRandomNumber(gachaImages.length) - 1;
-									await ctx2.replyWithPhoto(imagesSource + gachaImages[photoNumber], {
+									//let photo: InputFile = fromLocalFile
+									await ctx2.replyWithPhoto(Input.fromLocalFile(`${localImagesSource}${gachaImages[photoNumber]}`), {
 										reply_parameters: {
 											message_id: ctx2.message.message_id ?? 0
 										}
