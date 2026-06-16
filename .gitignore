@@ -6,3 +6,4 @@ src/.env
 /dist
 /node_modules
 trash
+instructions.md
