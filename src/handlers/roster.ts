@@ -1,13 +1,6 @@
 import { Context } from "telegraf";
 import { Handler } from "../handler";
 
-interface IPull {
-	id?: number;
-	userID?: number;
-	itemPulled?: string;
-	pullDate?: string;
-}
-
 export class Roster extends Handler {
 	constructor() {
 		super();

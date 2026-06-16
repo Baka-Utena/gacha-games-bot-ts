@@ -23,7 +23,7 @@ const username = new Username();
 app.use(express.json());
 app.use(cors());
 app.use('/api/pulls', pulls.router);
-app.use('/api/userinfo', username.router);
+app.use('/api/username', username.router);
 app.listen(3000, () => {
 	console.log("Server started on port 3000");
 });
