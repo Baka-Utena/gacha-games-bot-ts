@@ -2,11 +2,11 @@ import { bot } from "./bot.js";
 import express from "express";
 import cors from "cors";
 import { session } from "telegraf";
-import { Admins } from "./handlers/admins";
+import { Admins } from "./handlers/admins.js";
 import { Gacha } from "./handlers/gacha.js";
 import { Roster } from "./handlers/roster.js";
-import { Pulls } from "./api/pulls";
-import { Username } from "./api/username";
+import { Pulls } from "./api/pulls.js";
+import { Username } from "./api/username.js";
 //import fs from "fs";
 
 bot.use(session({
@@ -21,7 +21,7 @@ const pulls = new Pulls();
 const username = new Username();
 
 app.use(express.json());
-app.use(cors());
+app.use(cors({ origin: '*' }));
 app.use('/api/pulls', pulls.router);
 app.use('/api/username', username.router);
 app.listen(3000, () => {

@@ -2,17 +2,17 @@ import * as fs from 'fs';
 import { Context, Input } from "telegraf";
 import { bot } from "../bot.js";
 import { Handler } from "../handler.js";
-import { MyContext } from "../myContext.interface";
-import db from "./../database";
+import { MyContext } from "../myContext.interface.js";
+import db from "./../database.js";
 
 const gachaImages: string = JSON.parse(
 	fs.readFileSync(
-		new URL('../../data/gacha.json', import.meta.url)
+		new URL('./data/gacha.json', import.meta.url)
 	).toString()
 );
 const questions: string = JSON.parse(
 	fs.readFileSync(
-		new URL('../../data/questions.json', import.meta.url)
+		new URL('./data/questions.json', import.meta.url)
 	).toString()
 );
 

@@ -1,5 +1,5 @@
 import express, { Router } from "express";
-import { bot } from "../bot";
+import { bot } from "../bot.js";
 
 export class Username {
 	constructor() {

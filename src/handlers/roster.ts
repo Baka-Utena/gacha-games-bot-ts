@@ -1,5 +1,5 @@
 import { Context } from "telegraf";
-import { Handler } from "../handler";
+import { Handler } from "../handler.js";
 
 export class Roster extends Handler {
 	constructor() {
